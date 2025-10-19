@@ -1,0 +1,50 @@
+ function payNow(){
+    var total=0;
+    for(var item of cartItems){
+        total+=item.price;
+    }
+    var options = {
+        "key": "rzp_test_1DP5mmOlF5G5ag", 
+        "amount": total * 100, 
+        "currency": "INR",
+        "name": "Ajay's Store",
+        "description": "Test Transaction",
+        "handler": function (response) {
+            alert("Payment successful! Payment ID: " + response.razorpay_payment_id);
+            cartItems = [];
+            GetCartItemsCount();
+            document.querySelector("tbody").innerHTML = "";
+        },
+        "prefill": {
+            "name": "Test User",
+            "email": "test@example.com",
+            "contact": "9999999999"
+        },
+        "theme": {
+            "color": "#3399cc"
+        }
+    };
+    var rzp1 = new Razorpay(options);
+    rzp1.open();  
+ }                                                                                 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                             
